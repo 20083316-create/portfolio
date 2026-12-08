@@ -6,4 +6,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Include="sql\schema.sql" />
+    <Compile Include="sql\seed.sql" />
+  </ItemGroup>
+
 </Project>
