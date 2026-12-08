@@ -1,8 +1,75 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model HomePage
+@{
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="hero">
+    <h1>Julian Torres: Portfolio</h1>
+    <p>The courses I have taken, and the projects I built in them.</p>
+    <form asp-action="Index" method="get" class="search-box d-flex gap-2">
+        <input name="q" value="@Model.Query" class="form-control" placeholder="Search my projects" />
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
 </div>
+
+@if (Model.Results != null)
+{
+    <div class="page-head">
+        <div>
+            <h2 class="h3 mb-0">Search results</h2>
+            <p class="meta mb-0">@Model.Results.Count projects match "@Model.Query"</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary">Show all courses</a>
+    </div>
+
+    @if (Model.Results.Count == 0)
+    {
+        <div class="notice notice-info">No project matches that text. Try a shorter word.</div>
+    }
+    else
+    {
+        <div class="project-grid">
+            @foreach (var project in Model.Results)
+            {
+                <a class="project-card" asp-action="Project" asp-route-id="@project.ProjectId">
+                    @if (project.CoverUrl != null)
+                    {
+                        <img class="project-cover" src="@project.CoverUrl" alt="Cover of @project.Title" />
+                    }
+                    else
+                    {
+                        <div class="project-cover-empty">No image yet</div>
+                    }
+                    <div class="card-body-pad">
+                        <span class="course-code">@project.CourseCode</span>
+                        <h2 class="h5 mt-2 mb-1">@project.Title</h2>
+                        <p class="meta mb-0">@project.StartedOn.ToString("MMM yyyy")</p>
+                    </div>
+                </a>
+            }
+        </div>
+    }
+}
+else
+{
+    <div class="page-head">
+        <div>
+            <h2 class="h3 mb-0">Courses</h2>
+            <p class="meta mb-0">@Model.Courses.Count courses</p>
+        </div>
+    </div>
+
+    <div class="course-grid">
+        @foreach (var course in Model.Courses)
+        {
+            <a class="course-card" asp-action="Course" asp-route-id="@course.CourseId">
+                <div class="card-body-pad">
+                    <span class="course-code">@course.CourseCode</span>
+                    <h2 class="h5 mt-2 mb-1">@course.Title</h2>
+                    <p class="meta mb-2">SY @course.SchoolYear, semester @course.Semester</p>
+                    <p class="mb-0">@course.ProjectCount projects</p>
+                </div>
+            </a>
+        }
+    </div>
+}

@@ -1,0 +1,45 @@
+﻿@model CourseDetails
+@{
+    ViewData["Title"] = Model.Course.Title;
+}
+
+<div class="page-head">
+    <div>
+        <span class="course-code">@Model.Course.CourseCode</span>
+        <h1 class="mt-2 mb-1">@Model.Course.Title</h1>
+        <p class="meta mb-0">SY @Model.Course.SchoolYear, semester @Model.Course.Semester</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary">All courses</a>
+</div>
+
+@if (Model.Course.Description != null)
+{
+    <p class="mb-4">@Model.Course.Description</p>
+}
+
+@if (Model.Projects.Count == 0)
+{
+    <div class="notice notice-info">No projects have been added to this course yet.</div>
+}
+else
+{
+    <div class="project-grid">
+        @foreach (var project in Model.Projects)
+        {
+            <a class="project-card" asp-action="Project" asp-route-id="@project.ProjectId">
+                @if (project.CoverUrl != null)
+                {
+                    <img class="project-cover" src="@project.CoverUrl" alt="Cover of @project.Title" />
+                }
+                else
+                {
+                    <div class="project-cover-empty">No image yet</div>
+                }
+                <div class="card-body-pad">
+                    <h2 class="h5 mb-1">@project.Title</h2>
+                    <p class="meta mb-0">@project.StartedOn.ToString("MMM yyyy")</p>
+                </div>
+            </a>
+        }
+    </div>
+}

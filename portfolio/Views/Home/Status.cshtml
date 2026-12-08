@@ -1,0 +1,19 @@
+﻿@{
+    int code = ViewBag.Code ?? 0;
+    ViewData["Title"] = code == 404 ? "Not found" : "Problem";
+}
+
+<div class="friendly">
+    <p class="friendly-code">@(code == 0 ? "Oops" : code.ToString())</p>
+    @if (code == 404)
+    {
+        <h1>We could not find that page.</h1>
+        <p class="meta">The address may be wrong, or the course, project or image was deleted.</p>
+    }
+    else
+    {
+        <h1>Something did not work.</h1>
+        <p class="meta">The request could not be completed. Please try again.</p>
+    }
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Back to the portfolio</a>
+</div>

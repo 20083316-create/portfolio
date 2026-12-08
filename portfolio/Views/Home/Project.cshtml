@@ -1,0 +1,50 @@
+﻿@model ProjectDetails
+@{
+    ViewData["Title"] = Model.Project.Title;
+
+    // Turn a YouTube link into the address of an embeddable player.
+    var videoId = System.Text.RegularExpressions.Regex.Match(Model.Project.VideoUrl ?? "", @"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11})").Groups[1].Value;
+}
+
+<div class="page-head">
+    <div>
+        <a asp-action="Course" asp-route-id="@Model.Project.CourseId" class="course-code text-decoration-none">@Model.Project.CourseCode</a>
+        <h1 class="mt-2 mb-1">@Model.Project.Title</h1>
+        <p class="meta mb-0">
+            @Model.Project.StartedOn.ToString("MMMM d, yyyy") to
+            @(Model.Project.FinishedOn?.ToString("MMMM d, yyyy") ?? "now")
+        </p>
+    </div>
+    <a asp-action="Course" asp-route-id="@Model.Project.CourseId" class="btn btn-outline-secondary">Back to course</a>
+</div>
+
+@if (Model.Project.Summary != null)
+{
+    <p class="mb-4">@Model.Project.Summary</p>
+}
+
+@if (Model.Images.Count > 0)
+{
+    <h2 class="h5">Images</h2>
+    <div class="gallery">
+        @foreach (var image in Model.Images)
+        {
+            <a href="@image.ImageUrl" target="_blank" rel="noopener">
+                <img src="@image.ImageUrl" alt="Image of @Model.Project.Title" loading="lazy" />
+            </a>
+        }
+    </div>
+}
+
+@if (videoId != "")
+{
+    <h2 class="h5">Video</h2>
+    <div class="video-wrap mb-4">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/@videoId" title="Project demo" allowfullscreen></iframe>
+    </div>
+}
+
+@if (Model.Project.RepoUrl != null)
+{
+    <a href="@Model.Project.RepoUrl" target="_blank" rel="noopener" class="btn btn-primary">View the code on GitHub</a>
+}
