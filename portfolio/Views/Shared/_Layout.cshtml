@@ -28,6 +28,14 @@
                         var inEditor = ViewContext.RouteData.Values["controller"]?.ToString() == "Editor";
                     }
                     <ul class="navbar-nav">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                    <button type="submit" class="nav-link btn btn-link">Sign out</button>
+                                </form>
+                            </li>
+                        }
                         <li class="nav-item">
                             @if (inEditor)
                             {

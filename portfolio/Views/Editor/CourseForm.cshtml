@@ -1,0 +1,48 @@
+﻿@model Course
+@{
+    var isNew = Model.CourseId == 0;
+    var action = isNew ? "CourseCreate" : "CourseEdit";
+    ViewData["Title"] = isNew ? "Add a course" : "Edit a course";
+}
+
+<h1 class="mb-3">@ViewData["Title"]</h1>
+
+<form asp-action="@action" method="post" class="form-card">
+    <div asp-validation-summary="ModelOnly" class="mb-3"></div>
+    <input type="hidden" asp-for="CourseId" />
+
+    <div class="mb-3">
+        <label asp-for="CourseCode" class="form-label">Course code</label>
+        <input asp-for="CourseCode" class="form-control" placeholder="DBMWEB1" />
+        <span asp-validation-for="CourseCode" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="row">
+        <div class="col-8 mb-3">
+            <label asp-for="SchoolYear" class="form-label">School year</label>
+            <input asp-for="SchoolYear" class="form-control" placeholder="2026-2027" />
+            <span asp-validation-for="SchoolYear" class="text-danger"></span>
+        </div>
+        <div class="col-4 mb-3">
+            <label asp-for="Semester" class="form-label"></label>
+            <input asp-for="Semester" class="form-control" />
+            <span asp-validation-for="Semester" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+    </div>
+    <div>
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-action="Index" class="btn btn-link">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

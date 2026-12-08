@@ -1,0 +1,99 @@
+﻿@model Project
+@{
+    var isNew = Model.ProjectId == 0;
+    var action = isNew ? "ProjectCreate" : "ProjectEdit";
+    ViewData["Title"] = isNew ? "Add a project" : "Edit a project";
+}
+
+<h1 class="mb-3">@ViewData["Title"]</h1>
+
+<form asp-action="@action" method="post" class="form-card" id="project-form">
+    <div asp-validation-summary="ModelOnly" class="mb-3"></div>
+    <input type="hidden" asp-for="ProjectId" />
+
+    <div class="mb-3">
+        <label asp-for="CourseId" class="form-label">Course</label>
+        <select asp-for="CourseId" asp-items="ViewBag.Courses" class="form-select">
+            <option value="0">(choose a course)</option>
+        </select>
+        <span asp-validation-for="CourseId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Summary" class="form-label"></label>
+        <textarea asp-for="Summary" class="form-control" rows="4"></textarea>
+    </div>
+    <div class="row">
+        <div class="col-6 mb-3">
+            <label asp-for="StartedOn" class="form-label">Started on</label>
+            <input asp-for="StartedOn" type="date" class="form-control" />
+            <span asp-validation-for="StartedOn" class="text-danger"></span>
+        </div>
+        <div class="col-6 mb-3">
+            <label asp-for="FinishedOn" class="form-label">Finished on (leave empty if not finished)</label>
+            <input asp-for="FinishedOn" type="date" class="form-control" />
+            <span asp-validation-for="FinishedOn" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label asp-for="VideoUrl" class="form-label">YouTube link (optional)</label>
+        <input asp-for="VideoUrl" class="form-control" placeholder="https://youtu.be/..." />
+        <span asp-validation-for="VideoUrl" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="RepoUrl" class="form-label">GitHub address (optional)</label>
+        <input asp-for="RepoUrl" class="form-control" placeholder="https://github.com/name/repository" />
+        <span asp-validation-for="RepoUrl" class="text-danger"></span>
+    </div>
+
+    @if (isNew)
+    {
+        <div class="mb-3">
+            <label asp-for="ImageUrls" class="form-label">Image addresses (one per line)</label>
+            <textarea asp-for="ImageUrls" class="form-control" rows="5" placeholder="https://..."></textarea>
+            <span asp-validation-for="ImageUrls" class="text-danger"></span>
+            <span id="image-urls-message" class="field-validation-error"></span>
+        </div>
+    }
+    else
+    {
+        <p class="meta">
+            To change this project's images, use the
+            <a asp-action="Images" asp-route-projectId="@Model.ProjectId">Images</a> page.
+        </p>
+    }
+
+    <div>
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-action="Index" class="btn btn-link">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // The same pattern the server uses, checked line by line before the form is sent.
+        const imagePattern = new RegExp(@Json.Serialize(Patterns.ImageUrl));
+        const projectForm = document.getElementById("project-form");
+        const urlBox = document.getElementById("ImageUrls");
+        const urlMessage = document.getElementById("image-urls-message");
+
+        if (urlBox) {
+            projectForm.addEventListener("submit", function (event) {
+                const lines = urlBox.value.split("\n").map(function (line) { return line.trim(); })
+                    .filter(function (line) { return line !== ""; });
+                const bad = lines.findIndex(function (line) { return !imagePattern.test(line); });
+                if (bad >= 0) {
+                    event.preventDefault();
+                    urlMessage.textContent = "Line " + (bad + 1) + " is not a valid https image address.";
+                } else {
+                    urlMessage.textContent = "";
+                }
+            });
+        }
+    </script>
+}

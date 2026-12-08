@@ -1,0 +1,74 @@
+﻿@model ImagesPage
+@{
+    ViewData["Title"] = "Images";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="mb-1">Images</h1>
+        <p class="meta mb-0">
+            <span class="course-code">@Model.Project.CourseCode</span> @Model.Project.Title
+        </p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to the editor</a>
+</div>
+
+@if (TempData["Message"] != null)
+{
+    <div class="notice notice-ok">@TempData["Message"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="notice notice-error">@TempData["Error"]</div>
+}
+
+<h2 class="h5">Current images</h2>
+@if (Model.Images.Count == 0)
+{
+    <div class="notice notice-info">This project has no images yet.</div>
+}
+else
+{
+    <table class="table align-middle bg-white mb-4">
+        <tbody>
+            @foreach (var image in Model.Images)
+            {
+                <tr>
+                    <td style="width:7rem"><img src="@image.ImageUrl" alt="" class="thumb" /></td>
+                    <td>
+                        <form asp-action="ImageUpdate" method="post" class="d-flex gap-2">
+                            <input type="hidden" name="imageId" value="@image.ImageId" />
+                            <input type="hidden" name="projectId" value="@Model.Project.ProjectId" />
+                            <input name="imageUrl" value="@image.ImageUrl" class="form-control form-control-sm" />
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Save</button>
+                        </form>
+                    </td>
+                    <td class="text-end" style="width:6rem">
+                        <form asp-action="ImageDelete" method="post" onsubmit="return confirm('Delete this image?');">
+                            <input type="hidden" name="imageId" value="@image.ImageId" />
+                            <input type="hidden" name="projectId" value="@Model.Project.ProjectId" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h2 class="h5">Add one image</h2>
+<form asp-action="ImageAdd" method="post" class="d-flex gap-2 mb-4">
+    <input type="hidden" name="projectId" value="@Model.Project.ProjectId" />
+    <input name="imageUrl" class="form-control" placeholder="https://..." />
+    <button type="submit" class="btn btn-primary">Add</button>
+</form>
+
+<h2 class="h5">Or replace the whole list (one address per line)</h2>
+<form asp-action="ImagesReplace" asp-route-projectId="@Model.Project.ProjectId" method="post" class="form-card">
+    <div class="mb-3">
+        <textarea asp-for="ImageUrls" class="form-control" rows="6"></textarea>
+        <span asp-validation-for="ImageUrls" class="text-danger"></span>
+    </div>
+    <p class="meta">All the images are saved together. If one fails, none of the changes are saved.</p>
+    <button type="submit" class="btn btn-primary">Save the whole list</button>
+</form>

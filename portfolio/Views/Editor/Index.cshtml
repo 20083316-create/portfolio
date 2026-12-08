@@ -1,0 +1,87 @@
+﻿@model EditorHome
+@{
+    ViewData["Title"] = "Editor";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="mb-0">Editor</h1>
+        <p class="meta mb-0">Add, change and remove courses, projects and images.</p>
+    </div>
+</div>
+
+@if (TempData["Message"] != null)
+{
+    <div class="notice notice-ok">@TempData["Message"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="notice notice-error">@TempData["Error"]</div>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h2 class="h4 mb-0">Courses</h2>
+    <a asp-action="CourseCreate" class="btn btn-primary">Add a course</a>
+</div>
+<table class="table table-hover align-middle bg-white mb-5">
+    <thead class="table-dark">
+        <tr>
+            <th>Code</th>
+            <th>Title</th>
+            <th>Term</th>
+            <th class="text-end">Projects</th>
+            <th style="width:11rem"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var course in Model.Courses)
+        {
+            <tr>
+                <td><span class="course-code">@course.CourseCode</span></td>
+                <td>@course.Title</td>
+                <td>@course.SchoolYear, semester @course.Semester</td>
+                <td class="text-end">@course.ProjectCount</td>
+                <td class="text-end text-nowrap">
+                    <a asp-action="CourseEdit" asp-route-id="@course.CourseId" class="btn btn-sm btn-outline-secondary">Edit</a>
+                    <form asp-action="CourseDelete" asp-route-id="@course.CourseId" method="post" class="d-inline"
+                          onsubmit="return confirm('Delete this course?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h2 class="h4 mb-0">Projects</h2>
+    <a asp-action="ProjectCreate" class="btn btn-primary">Add a project</a>
+</div>
+<table class="table table-hover align-middle bg-white">
+    <thead class="table-dark">
+        <tr>
+            <th>Title</th>
+            <th>Course</th>
+            <th>Dates</th>
+            <th style="width:15rem"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var project in Model.Projects)
+        {
+            <tr>
+                <td>@project.Title</td>
+                <td><span class="course-code">@project.CourseCode</span></td>
+                <td>@project.StartedOn.ToString("yyyy-MM-dd") to @(project.FinishedOn?.ToString("yyyy-MM-dd") ?? "now")</td>
+                <td class="text-end text-nowrap">
+                    <a asp-action="ProjectEdit" asp-route-id="@project.ProjectId" class="btn btn-sm btn-outline-secondary">Edit</a>
+                    <a asp-action="Images" asp-route-projectId="@project.ProjectId" class="btn btn-sm btn-outline-secondary">Images</a>
+                    <form asp-action="ProjectDelete" asp-route-id="@project.ProjectId" method="post" class="d-inline"
+                          onsubmit="return confirm('Delete this project and its images?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
