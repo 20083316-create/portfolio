@@ -4,11 +4,13 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>2e044193-d913-4c0f-9ffc-83ef37351ea0</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="sql\schema.sql" />
-    <Compile Include="sql\seed.sql" />
+    <PackageReference Include="Npgsql" Version="10.0.3" />
+    <PackageReference Include="Supabase" Version="8.16.0" />
+    <PackageReference Include="Supabase.Extensions.DependencyInjection" Version="8.16.0" />
   </ItemGroup>
 
 </Project>
